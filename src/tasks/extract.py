@@ -90,14 +90,15 @@ def extract_fields(event: dict) -> dict:
     #
     # Return format: {"extracted_fields": {...}, "extraction_confidence": 0.0-1.0}
 
-    schema = SCHEMAS_BY_TYPE.get(document_type)
-
-    # skip calling Bedrock and return empty fields.
-    if not schema or not content or not content.strip():
-        logger.info("Skipping extraction for %s (type=%s)", document_id, document_type)
+    if not content or not content.strip():
         return {"extracted_fields": {}, "extraction_confidence": 0.0}
 
-    schema_lines = "\n".join(f'    "{key}": {desc}' for key, desc in schema.items())
+    schema = SCHEMAS_BY_TYPE.get(document_type)
+    schema_lines = (
+        "\n".join(f'    "{key}": {desc}' for key, desc in schema.items())
+        if schema
+        else f"Pick the matching schema and use ONLY its keys: {json.dumps(SCHEMAS_BY_TYPE)}"
+    )
 
     prompt = f"""You are a precise structured data extraction engine.
 Extract the required fields from the {document_type} document inside <document> tags.
@@ -164,7 +165,7 @@ Rules:
         raw_fields = {}
  
     # Schema enforcement.
-    extracted_fields = {key: raw_fields.get(key) for key in schema}
+    extracted_fields = {key: raw_fields.get(key) for key in schema} if schema else raw_fields
  
     # Parse extraction_confidence.
     try:
