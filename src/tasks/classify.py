@@ -29,7 +29,7 @@ CLASSIFY_PROMPT = """You are a precision document classification system. You wil
 
 Follow these Rules:
 1. Respond ONLY with a single VALID JASON object. No markdown, no code fences, etc
-2. Follow this schema for JASON: {{"document type": "<one of the 5 categories>", "confidence": <float 0.0 to 1.0>}}
+2. Follow this schema for JASON: {{"document_type": "<one of the 5 categories>", "confidence": <float 0.0 to 1.0>}}
 
 <document>
 {content}
@@ -85,9 +85,13 @@ def classify_document(event: dict) -> dict:
     #       })
     #   )
 
-    if not content or not content.strip(): #Return if the content is empty
+    if not content or not content.strip():
         logger.warning("Empty content for document %s; returning unknown", document_id)
-        return {"document_type": "unknown", "confidence": 0.0}
+        return {
+            "document_type": "unknown",
+            "classification_confidence": 0.0,
+            "confidence": 0.0,
+        }
 
     prompt = CLASSIFY_PROMPT.format(content=content)
 
