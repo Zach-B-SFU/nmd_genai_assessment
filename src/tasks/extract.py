@@ -129,7 +129,6 @@ Rules:
                 {
                     "anthropic_version": "bedrock-2023-05-31",
                     "max_tokens": 1024, # More tokens for better results
-                    "temperature": 0.0,
                     "messages": [{"role": "user", "content": prompt}],
                 }
             ),

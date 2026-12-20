@@ -102,7 +102,6 @@ def classify_document(event: dict) -> dict:
                 {
                     "anthropic_version": "bedrock-2023-05-31",
                     "max_tokens": 256,
-                    "temperature": 0.0,
                     "messages": [{"role": "user", "content": prompt}],
                 }
             ),
