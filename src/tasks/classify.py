@@ -142,9 +142,10 @@ def classify_document(event: dict) -> dict:
     # Clamp confidence
     confidence = max(0.0, min(1.0, round(confidence, 4)))
  
-    # Assemble
+# Assemble
     result = {
         "document_type": doc_type,
+        "classification_confidence": confidence,
         "confidence": confidence,
     }
  
