@@ -49,7 +49,7 @@ def _parse_json_response(raw_text: str) -> dict:
     #clean response
     cleaned = raw_text.strip()
 
-    cleaned = re.sub(r"^```(?:json)?\s*", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.IGNORECASE)
 
     cleaned = re.sub(r"\s*```$", "", cleaned)
 
